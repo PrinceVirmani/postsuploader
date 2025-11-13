@@ -1,0 +1,49 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Distributions
+dist/
+build/
+*.egg
+*.whl
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+
+# Database files (if applicable)
+*.sqlite3
+*.db
+
+# Uploaded files (if applicable)
+/uploads/
+
+# Configuration files with sensitive data (if applicable)
+*.env
+.env.local
+config.ini
+settings.pyc
+
+# Test reports
+.coverage
+htmlcov/
+
+# FastAPI specific
+.serverless/ # if using Serverless framework
