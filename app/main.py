@@ -47,13 +47,13 @@ async def upload_file(
             )
         )
 
-        if upload_result.response.http_status_code == 200:
+        if upload_result.response_metadata.http_status_code == 200:
 
             post = Post(
                 caption=caption,
-                url="dummy URL",
-                filetype="photo",
-                filename="Dummy Name",
+                url=upload_result.url,
+                filetype="video" if file.content_type.startswith("video/") else "image",
+                filename=upload_result.name
             )
 
             session.add(post)
@@ -88,6 +88,26 @@ async def get_feed(
     
     return  {"posts": posts_data}
 
+
+@app.delete("/posts/{post_id}")
+async def delete_post(post_id : str, session : AsyncSession = Depends(get_async_session)):
+    try:
+        post_uuid = uuid.UUID(post_id)
+        result = await session.execute(select(Post).where(Post.id == post_uuid))
+        post = result.scalars().first()
+
+        if not post:
+            raise HTTPException(status_code=404, detail="Post not found")
+        
+        await session.delete(post)
+        await session.commit()
+
+        return{
+            "success": True, "message": "Post deleted successfully"
+        }
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 
